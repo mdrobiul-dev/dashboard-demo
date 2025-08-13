@@ -1,20 +1,4 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-// import { authServices } from "../../services/api";
-
-
-// export const updateUserThunk = createAsyncThunk(
-//   "/auth/update",
-//   async (userData) => {
-//     const {fullName, password, avatar} = userData
-//     try {
-//       const res = await authServices.updateUser(fullName, password, avatar);
-//       return res;
-//     } catch (error) {
-//       return Promise.reject(error);
-//     }
-//   }
-// );
-
+import { createSlice } from "@reduxjs/toolkit";
 const authSlice = createSlice({
   name: "auth",
   initialState: {

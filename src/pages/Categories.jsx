@@ -16,6 +16,12 @@ const Categories = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
 
+const addCategory = () => {
+    console.log("hello");
+    
+     
+}
+
   // Mock categories data
   const categories = [
     {
@@ -100,7 +106,7 @@ const Categories = () => {
           <h1 className="text-2xl font-bold text-gray-900">Categories</h1>
           <p className="text-gray-600">Manage your product categories</p>
         </div>
-        <button className="btn-primary inline-flex items-center">
+        <button onClick={addCategory} className="btn-primary inline-flex items-center">
           <Plus className="h-4 w-4 mr-2" />
           Add Category
         </button>
