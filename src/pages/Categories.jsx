@@ -1,98 +1,106 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { 
-  Plus, 
-  Search, 
-  Filter, 
-  MoreVertical, 
-  Edit, 
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  Plus,
+  Search,
+  Filter,
+  MoreVertical,
+  Edit,
   Trash2,
   Eye,
   Tags,
-  Package
-} from 'lucide-react';
+  Package,
+} from "lucide-react";
 
 const Categories = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
-const addCategory = () => {
+  const addCategory = () => {
     console.log("hello");
-    
-     
-}
+  };
 
   // Mock categories data
   const categories = [
     {
       id: 1,
-      name: 'Electronics',
-      image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=100&h=100&fit=crop',
+      name: "Electronics",
+      image:
+        "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=100&h=100&fit=crop",
       productCount: 45,
-      status: 'active',
-      description: 'Electronic devices and gadgets'
+      status: "active",
+      description: "Electronic devices and gadgets",
     },
     {
       id: 2,
-      name: 'Accessories',
-      image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=100&h=100&fit=crop',
+      name: "Accessories",
+      image:
+        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=100&h=100&fit=crop",
       productCount: 32,
-      status: 'active',
-      description: 'Phone and computer accessories'
+      status: "active",
+      description: "Phone and computer accessories",
     },
     {
       id: 3,
-      name: 'Clothing',
-      image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=100&h=100&fit=crop',
+      name: "Clothing",
+      image:
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=100&h=100&fit=crop",
       productCount: 78,
-      status: 'active',
-      description: 'Fashion and apparel items'
+      status: "active",
+      description: "Fashion and apparel items",
     },
     {
       id: 4,
-      name: 'Home & Garden',
-      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=100&h=100&fit=crop',
+      name: "Home & Garden",
+      image:
+        "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=100&h=100&fit=crop",
       productCount: 23,
-      status: 'inactive',
-      description: 'Home improvement and garden supplies'
+      status: "inactive",
+      description: "Home improvement and garden supplies",
     },
     {
       id: 5,
-      name: 'Sports',
-      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=100&h=100&fit=crop',
+      name: "Sports",
+      image:
+        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=100&h=100&fit=crop",
       productCount: 15,
-      status: 'active',
-      description: 'Sports equipment and gear'
+      status: "active",
+      description: "Sports equipment and gear",
     },
     {
       id: 6,
-      name: 'Books',
-      image: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=100&h=100&fit=crop',
+      name: "Books",
+      image:
+        "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=100&h=100&fit=crop",
       productCount: 0,
-      status: 'draft',
-      description: 'Books and educational materials'
-    }
+      status: "draft",
+      description: "Books and educational materials",
+    },
   ];
 
-  const statuses = ['active', 'inactive', 'draft'];
+  const statuses = ["active", "inactive", "draft"];
 
-  const filteredCategories = categories.filter(category => {
-    const matchesSearch = category.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         category.description.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = statusFilter === 'all' || category.status === statusFilter;
-    
+  const filteredCategories = categories.filter((category) => {
+    const matchesSearch =
+      category.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      category.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesStatus =
+      statusFilter === "all" || category.status === statusFilter;
+
     return matchesSearch && matchesStatus;
   });
 
   const getStatusBadge = (status) => {
     const statusClasses = {
-      active: 'bg-green-100 text-green-800',
-      inactive: 'bg-red-100 text-red-800',
-      draft: 'bg-yellow-100 text-yellow-800'
+      active: "bg-green-100 text-green-800",
+      inactive: "bg-red-100 text-red-800",
+      draft: "bg-yellow-100 text-yellow-800",
     };
-    
+
     return (
-      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusClasses[status]}`}>
+      <span
+        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusClasses[status]}`}
+      >
         {status.charAt(0).toUpperCase() + status.slice(1)}
       </span>
     );
@@ -106,7 +114,10 @@ const addCategory = () => {
           <h1 className="text-2xl font-bold text-gray-900">Categories</h1>
           <p className="text-gray-600">Manage your product categories</p>
         </div>
-        <button onClick={addCategory} className="btn-primary inline-flex items-center">
+        <button
+          onClick={addCategory}
+          className="btn-primary inline-flex items-center"
+        >
           <Plus className="h-4 w-4 mr-2" />
           Add Category
         </button>
@@ -125,20 +136,20 @@ const addCategory = () => {
               className="input-field pl-10"
             />
           </div>
-          
+
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="input-field"
           >
             <option value="all">All Status</option>
-            {statuses.map(status => (
+            {statuses.map((status) => (
               <option key={status} value={status}>
                 {status.charAt(0).toUpperCase() + status.slice(1)}
               </option>
             ))}
           </select>
-          
+
           <button className="btn-secondary inline-flex items-center justify-center">
             <Filter className="h-4 w-4 mr-2" />
             More Filters
@@ -184,15 +195,15 @@ const addCategory = () => {
                 </div>
               </div>
             </div>
-            
+
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <h3 className="font-medium text-gray-900">{category.name}</h3>
                 {getStatusBadge(category.status)}
               </div>
-              
+
               <p className="text-sm text-gray-500">{category.description}</p>
-              
+
               <div className="flex items-center justify-between text-sm text-gray-500">
                 <div className="flex items-center">
                   <Package className="h-4 w-4 mr-1" />
@@ -214,8 +225,12 @@ const addCategory = () => {
       {filteredCategories.length === 0 && (
         <div className="text-center py-12">
           <Tags className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No categories found</h3>
-          <p className="text-gray-500 mb-6">Try adjusting your search or filter criteria</p>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">
+            No categories found
+          </h3>
+          <p className="text-gray-500 mb-6">
+            Try adjusting your search or filter criteria
+          </p>
           <button className="btn-primary">
             <Plus className="h-4 w-4 mr-2" />
             Add Your First Category
@@ -231,33 +246,41 @@ const addCategory = () => {
               <Tags className="h-8 w-8 text-primary-600" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Total Categories</p>
-              <p className="text-2xl font-bold text-gray-900">{categories.length}</p>
+              <p className="text-sm font-medium text-gray-600">
+                Total Categories
+              </p>
+              <p className="text-2xl font-bold text-gray-900">
+                {categories.length}
+              </p>
             </div>
           </div>
         </div>
-        
+
         <div className="card">
           <div className="flex items-center">
             <div className="flex-shrink-0">
               <Package className="h-8 w-8 text-green-600" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Active Categories</p>
+              <p className="text-sm font-medium text-gray-600">
+                Active Categories
+              </p>
               <p className="text-2xl font-bold text-gray-900">
-                {categories.filter(c => c.status === 'active').length}
+                {categories.filter((c) => c.status === "active").length}
               </p>
             </div>
           </div>
         </div>
-        
+
         <div className="card">
           <div className="flex items-center">
             <div className="flex-shrink-0">
               <Package className="h-8 w-8 text-blue-600" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Total Products</p>
+              <p className="text-sm font-medium text-gray-600">
+                Total Products
+              </p>
               <p className="text-2xl font-bold text-gray-900">
                 {categories.reduce((sum, c) => sum + c.productCount, 0)}
               </p>
@@ -269,4 +292,4 @@ const addCategory = () => {
   );
 };
 
-export default Categories; 
+export default Categories;
