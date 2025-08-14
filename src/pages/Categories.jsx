@@ -98,7 +98,7 @@ const Categories = () => {
       description: "Books and educational materials",
     },
   ];
-                
+  
   const statuses = ["active", "inactive", "draft"];
 
   const filteredCategories = categories.filter((category) => {
