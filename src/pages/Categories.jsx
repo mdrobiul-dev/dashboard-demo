@@ -15,10 +15,32 @@ import {
 const Categories = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [name, setName] = useState("");
+  const [image, setImage] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [showAddCategory, setshowAddCategory] = useState(false);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    setImage(file);
+    setPreview(file ? URL.createObjectURL(file) : null);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // API integration goes here
+    console.log("Category Name:", name);
+    console.log("Image File:", image);
+  };
 
   const addCategory = () => {
-    console.log("hello");
+    setshowAddCategory(true);
   };
+
+const handleCreate = () => {
+  console.log("hello");
+  
+}
 
   // Mock categories data
   const categories = [
@@ -116,9 +138,10 @@ const Categories = () => {
         </div>
         <button
           onClick={addCategory}
-          className="btn-primary inline-flex items-center"
+          className="btn-primary inline-flex items-center cursor-pointer
+          "
         >
-          <Plus className="h-4 w-4 mr-2" />
+          <Plus className="h-4 w-4 mr-2 cursor-pointer" />
           Add Category
         </button>
       </div>
@@ -158,68 +181,130 @@ const Categories = () => {
       </div>
 
       {/* Categories Grid */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredCategories.map((category) => (
-          <div key={category.id} className="card group">
-            <div className="relative">
-              <img
-                src={category.image}
-                alt={category.name}
-                className="w-full h-48 object-cover rounded-lg mb-4"
-              />
-              <div className="absolute top-2 right-2">
-                <div className="relative">
-                  <button className="p-2 bg-white rounded-full shadow-sm hover:shadow-md transition-shadow">
-                    <MoreVertical className="h-4 w-4 text-gray-600" />
-                  </button>
-                  <div className="absolute right-0 top-8 bg-white rounded-lg shadow-lg border border-gray-200 py-1 w-32 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Link
-                      to={`/categories/${category.id}`}
-                      className="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                    >
-                      <Eye className="h-4 w-4 mr-2" />
-                      View
-                    </Link>
-                    <Link
-                      to={`/categories/${category.id}/edit`}
-                      className="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                    >
-                      <Edit className="h-4 w-4 mr-2" />
-                      Edit
-                    </Link>
-                    <button className="flex items-center w-full px-3 py-2 text-sm text-red-600 hover:bg-gray-100">
-                      <Trash2 className="h-4 w-4 mr-2" />
-                      Delete
+
+      {showAddCategory ? (
+        <div className="flex justify-center items-center bg-gray-50 p-4">
+          <div className="bg-white shadow-lg rounded-2xl p-6 w-full max-w-md">
+            <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+              Add New Category
+            </h2>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Category Name */}
+              <div>
+                <label className="block text-gray-700 font-medium mb-1">
+                  Category Name
+                </label>
+                <input
+                  type="text"
+                  placeholder="Enter category name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                  required
+                />
+              </div>
+
+              {/* Image Upload */}
+              <div>
+                <label className="block text-gray-700 font-medium mb-1">
+                  Category Image
+                </label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageChange}
+                  className="w-full text-gray-600 border border-gray-300 rounded-lg p-2 cursor-pointer"
+                  required
+                />
+
+                {/* Image Preview */}
+                {preview && (
+                  <div className="mt-3">
+                    <img
+                      src={preview}
+                      alt="Preview"
+                      className="w-32 h-32 object-cover rounded-lg border"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Submit Button */}
+              <button
+                onClick={handleCreate}
+                type="submit"
+                className="w-full cursor-pointer bg-indigo-500 hover:bg-indigo-600 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+              >
+                Create Category
+              </button>
+            </form>
+          </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredCategories.map((category) => (
+            <div key={category.id} className="card group">
+              <div className="relative">
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  className="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <div className="absolute top-2 right-2">
+                  <div className="relative">
+                    <button className="p-2 bg-white rounded-full shadow-sm hover:shadow-md transition-shadow">
+                      <MoreVertical className="h-4 w-4 text-gray-600" />
                     </button>
+                    <div className="absolute right-0 top-8 bg-white rounded-lg shadow-lg border border-gray-200 py-1 w-32 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Link
+                        to={`/categories/${category.id}`}
+                        className="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      >
+                        <Eye className="h-4 w-4 mr-2" />
+                        View
+                      </Link>
+                      <Link
+                        to={`/categories/${category.id}/edit`}
+                        className="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      >
+                        <Edit className="h-4 w-4 mr-2" />
+                        Edit
+                      </Link>
+                      <button className="flex items-center w-full px-3 py-2 text-sm text-red-600 hover:bg-gray-100">
+                        <Trash2 className="h-4 w-4 mr-2" />
+                        Delete
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <h3 className="font-medium text-gray-900">{category.name}</h3>
-                {getStatusBadge(category.status)}
-              </div>
-
-              <p className="text-sm text-gray-500">{category.description}</p>
-
-              <div className="flex items-center justify-between text-sm text-gray-500">
-                <div className="flex items-center">
-                  <Package className="h-4 w-4 mr-1" />
-                  {category.productCount} products
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-medium text-gray-900">{category.name}</h3>
+                  {getStatusBadge(category.status)}
                 </div>
-                <Link
-                  to={`/categories/${category.id}`}
-                  className="text-primary-600 hover:text-primary-700 font-medium"
-                >
-                  View Details
-                </Link>
+
+                <p className="text-sm text-gray-500">{category.description}</p>
+
+                <div className="flex items-center justify-between text-sm text-gray-500">
+                  <div className="flex items-center">
+                    <Package className="h-4 w-4 mr-1" />
+                    {category.productCount} products
+                  </div>
+                  <Link
+                    to={`/categories/${category.id}`}
+                    className="text-primary-600 hover:text-primary-700 font-medium"
+                  >
+                    View Details
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
       {/* Empty State */}
       {filteredCategories.length === 0 && (
