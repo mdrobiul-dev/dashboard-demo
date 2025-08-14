@@ -31,31 +31,6 @@ const Profile = () => {
 
   console.log(userData);
 
-  // Mock user data
-  // const [userData, setUserData] = useState({
-  //   firstName: 'Robi',
-  //   lastName: 'Doe',
-  //   email: 'john.doe@company.com',
-  //   phone: '+1 (555) 123-4567',
-  //   avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop',
-  //   role: 'Admin',
-  //   department: 'Management',
-  //   location: 'New York, NY',
-  //   timezone: 'America/New_York',
-  //   language: 'English',
-  //   bio: 'Experienced e-commerce administrator with 5+ years of experience managing online stores and customer relationships.',
-  //   joinedDate: '2023-01-15',
-  //   lastLogin: '2024-01-15 10:30:00',
-  //   notifications: {
-  //     email: true,
-  //     push: true,
-  //     sms: false,
-  //     orderUpdates: true,
-  //     customerMessages: true,
-  //     systemAlerts: false
-  //   }
-  // });
-
   const [passwordData, setPasswordData] = useState({
     currentPassword: "",
     newPassword: "",

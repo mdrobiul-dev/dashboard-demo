@@ -11,6 +11,8 @@ import {
   Tags,
   Package,
 } from "lucide-react";
+// import toast from "react-hot-toast";
+import { categorySercice } from "../api";
 
 const Categories = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -26,19 +28,25 @@ const Categories = () => {
     setPreview(file ? URL.createObjectURL(file) : null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
-    // API integration goes here
-    console.log("Category Name:", name);
-    console.log("Image File:", image);
+
+    try {
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("image", image);
+
+    const res = await categorySercice.createCategory(formData);
+    console.log(res);
+    
+  } catch (error) {
+    console.error(error);
+    // toast.error(error.response?.data?.message || error.message);
+  }
   };
 
   const addCategory = () => {
     setshowAddCategory(true);
-  };
-
-  const handleCreate = () => {
-    console.log("hello");
   };
 
   // Mock categories data
@@ -231,7 +239,6 @@ const Categories = () => {
 
               {/* Submit Button */}
               <button
-                onClick={handleCreate}
                 type="submit"
                 className="w-full cursor-pointer bg-indigo-500 hover:bg-indigo-600 text-white font-medium py-2 px-4 rounded-lg transition-colors"
               >
