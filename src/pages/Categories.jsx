@@ -12,8 +12,7 @@ import {
   Package,
 } from "lucide-react";
 // import toast from "react-hot-toast";
-import { categorySercice } from "../api";       
-
+import { categorySercice } from "../api";
 const Categories = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -28,21 +27,20 @@ const Categories = () => {
     setPreview(file ? URL.createObjectURL(file) : null);
   };
 
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
-    const formData = new FormData();
-    formData.append("name", name);
-    formData.append("image", image);
+      const formData = new FormData();
+      formData.append("name", name);
+      formData.append("image", image);
 
-    const res = await categorySercice.createCategory(formData);
-    console.log(res);
-    
-  } catch (error) {
-    console.error(error);
-    // toast.error(error.response?.data?.message || error.message);
-  }
+      const res = await categorySercice.createCategory(formData);
+      console.log(res);
+    } catch (error) {
+      console.error(error);
+      // toast.error(error.response?.data?.message || error.message);
+    }
   };
 
   const addCategory = () => {
@@ -106,7 +104,7 @@ const Categories = () => {
       description: "Books and educational materials",
     },
   ];
-  
+
   const statuses = ["active", "inactive", "draft"];
 
   const filteredCategories = categories.filter((category) => {
