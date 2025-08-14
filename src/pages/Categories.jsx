@@ -37,10 +37,9 @@ const Categories = () => {
     setshowAddCategory(true);
   };
 
-const handleCreate = () => {
-  console.log("hello");
-  
-}
+  const handleCreate = () => {
+    console.log("hello");
+  };
 
   // Mock categories data
   const categories = [
