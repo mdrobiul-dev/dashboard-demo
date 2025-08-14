@@ -12,7 +12,7 @@ import {
   Package,
 } from "lucide-react";
 // import toast from "react-hot-toast";
-import { categorySercice } from "../api";
+import { categorySercice } from "../api";       
 
 const Categories = () => {
   const [searchTerm, setSearchTerm] = useState("");
