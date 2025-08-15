@@ -69,4 +69,4 @@ export const categorySercice = {
     const res = await api.post("/category/createcategory", formData);
     return res;
   },
-};     
+};            
