@@ -11,7 +11,7 @@ import {
   Tags,
   Package,
 } from "lucide-react";
-// import toast from "react-hot-toast";
+import toast from "react-hot-toast";
 import { categorySercice } from "../api";
 const Categories = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -36,15 +36,24 @@ const Categories = () => {
       formData.append("image", image);
 
       const res = await categorySercice.createCategory(formData);
-      console.log(res);
+      toast.success(res.data.success || "Category created successfully");
+      setImage(null);
+      setName("");
+      setPreview(null);
     } catch (error) {
       console.error(error);
-      // toast.error(error.response?.data?.message || error.message);
+      toast.error(
+        error.response?.data?.error || "Server error. Please try again."
+      );
     }
   };
 
   const addCategory = () => {
     setshowAddCategory(true);
+  };
+
+  const CategoryList = () => {
+    setshowAddCategory(false);
   };
 
   // Mock categories data
@@ -141,14 +150,25 @@ const Categories = () => {
           <h1 className="text-2xl font-bold text-gray-900">Categories</h1>
           <p className="text-gray-600">Manage your product categories</p>
         </div>
-        <button
-          onClick={addCategory}
-          className="btn-primary inline-flex items-center cursor-pointer
+        {showAddCategory ? (
+          <button
+            onClick={CategoryList}
+            className="btn-primary inline-flex items-center cursor-pointer
           "
-        >
-          <Plus className="h-4 w-4 mr-2 cursor-pointer" />
-          Add Category
-        </button>
+          >
+            <span className="h-4 w-4 mr-2 cursor-pointer" />
+            Category list
+          </button>
+        ) : (
+          <button
+            onClick={addCategory}
+            className="btn-primary inline-flex items-center cursor-pointer
+          "
+          >
+            <Plus className="h-4 w-4 mr-2 cursor-pointer" />
+            Add Category
+          </button>
+        )}
       </div>
 
       {/* Filters */}

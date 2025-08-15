@@ -7,19 +7,20 @@ const api = axios.create({
   },
 });
 
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem("token");
-
-    if (token) {
-      config.headers.Authorization = token;
-    }
-    return config;
-  },
-  (err) => {
-    return Promise.reject(err);
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = token.startsWith("Bearer ") ? token : `Bearer ${token}`;
   }
-);
+
+  if (config.data instanceof FormData) {
+    delete config.headers["Content-Type"];
+  } else {
+    config.headers["Content-Type"] = "application/json";
+  }
+  return config;
+});
+
 
 export const authServices = {
   registration: async (userData) => {
@@ -64,9 +65,7 @@ export const authServices = {
 };
 export const categorySercice = {
   createCategory: async (formData) => {
-    console.log(formData);
-    return
-    // const res = await api.post("/category/createcategory", formData);
-    // return res; 
+    const res = await api.post("/category/createcategory", formData );
+    return res; 
   },
 };
